@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Екзамен: фінанси підприємства</title>
+<meta name="description" content="Онлайн-екзамен з фінансів підприємства для студентів коледжу: теоретичне питання, 20 тестів з розрахунками та задача з автоматичною перевіркою і контролем академічної доброчесності.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><div class="wrap">
+  <div><h1 id="hSubject">Фінанси підприємства</h1><p id="hSub">Екзаменаційний білет · теоретичне питання, 20 тестів, задача</p></div>
+</div></header>
+
+<main>
+<section id="boot" class="wrap" style="padding:48px 0"><p id="bootMsg">Завантаження білета…</p></section>
+
+<section id="start" class="wrap hide">
+  <div class="grid2">
+    <div>
+      <h2>Структура білета й оцінювання</h2>
+      <div class="struct">
+        <div><span>Теоретичне питання (розгорнута відповідь, оцінює викладач)</span><b>20 б.</b></div>
+        <div><span>20 тестових завдань з розрахунками × 2 бали</span><b>40 б.</b></div>
+        <div><span>Практична задача (7 показників)</span><b>40 б.</b></div>
+      </div>
+      <p><b>Шкала:</b> 90–100 — «відмінно» (5); 75–89 — «добре» (4); 60–74 — «задовільно» (3); менше 60 — «незадовільно» (2).</p>
+      <h3>Правила академічної доброчесності</h3>
+      <ul class="rules">
+        <li>Не залишайте сторінку білета до здачі роботи.</li>
+        <li>Кожне перемикання вкладки чи застосунку, згортання браузера, вихід з білета на 2+ секунди та повторне відкриття сторінки фіксуються з часом і тривалістю.</li>
+        <li>Лічильник порушень видно вам угорі екрана; ті самі дані бачить викладач.</li>
+        <li>Проходьте екзамен з одного пристрою. Відповіді зберігаються автоматично, після закінчення часу робота здається сама.</li>
+        <li>Можна користуватися калькулятором. Рік для розрахунків — 360 днів.</li>
+      </ul>
+    </div>
+    <form id="startForm" class="card" novalidate>
+      <h3>Реєстрація на екзамен</h3>
+      <label for="fName">Прізвище, ім’я, по батькові</label><input id="fName" autocomplete="name" maxlength="80">
+      <label for="fGroup">Група</label><input id="fGroup" maxlength="20" placeholder="наприклад, ФК-21">
+      <label class="chk"><input type="checkbox" id="fAgree"><span>Я ознайомився(-лася) з правилами й погоджуюся, що виходи з білета фіксуються.</span></label>
+      <p id="startErr" class="small" style="color:var(--cl)"></p>
+      <button type="submit" id="startBtn" style="width:100%">Отримати білет і почати</button>
+      <p id="demoNote" class="note hide">Демо-режим: адресу сервера не налаштовано, тому відповіді нікуди не надсилаються й бали не рахуються. Див. README.</p>
+    </form>
+  </div>
+</section>
+
+<section id="exam" class="hide">
+  <div id="bar"><div class="wrap">
+    <span id="timer">80:00</span><span id="viol">Порушень: 0</span><span id="saveSt"></span>
+    <nav><a href="#s-theory">Теорія</a><a href="#s-tests">Тести</a><a href="#s-task">Задача</a><a href="#s-submit">Здати</a></nav>
+  </div><div id="prog"><div id="progBar"></div></div></div>
+  <div class="wrap">
+    <p class="who" id="whoLine"></p>
+    <div id="s-theory" class="sec">
+      <h2>І. Теоретичне питання <span class="pts">· 20 балів</span></h2>
+      <p class="q" id="thQ"></p>
+      <p class="hint">Розкрийте сутність поняття, склад і структуру, джерела формування, наведіть формули показників і зробіть висновок. Рекомендований обсяг — 150–300 слів.</p>
+      <textarea id="th" aria-label="Відповідь на теоретичне питання"></textarea>
+      <p class="hint" id="thCount">0 слів</p>
+    </div>
+    <div id="s-tests" class="sec">
+      <h2>ІІ. Тестові завдання з розрахунками <span class="pts">· 20 × 2 = 40 балів</span></h2>
+      <p class="hint">Оберіть одну правильну відповідь. Рік = 360 днів, ставка ПДВ — 20%, податку на прибуток — 18%.</p>
+      <div class="tests" id="tests"></div>
+    </div>
+    <div id="s-task" class="sec">
+      <h2>ІІІ. Практична задача <span class="pts">· 40 балів</span></h2>
+      <p class="q" id="taskIntro"></p>
+      <table class="data"><tbody id="taskData"></tbody></table>
+      <p class="q">Визначте показники й впишіть числові відповіді:</p>
+      <div id="taskItems"></div>
+      <label for="tt" style="margin-top:22px">Хід розв’язання (формули та обчислення)</label>
+      <textarea id="tt" style="min-height:180px" aria-label="Хід розв’язання задачі"></textarea>
+    </div>
+    <div id="s-submit" class="sec" style="border:0">
+      <h2>Здача роботи</h2>
+      <p id="sumLine" class="q"></p>
+      <button id="submitBtn" class="warn">Здати роботу</button>
+    </div>
+  </div>
+</section>
+
+<section id="done" class="wrap hide">
+  <h2>Роботу здано</h2>
+  <p id="doneWho" class="mut"></p>
+  <div class="big" id="doneBig"></div>
+  <p id="doneNote" class="q"></p>
+</section>
+</main>
+
+<div id="warn" class="modal hide" role="alertdialog" aria-labelledby="warnH"><div class="card">
+  <h3 id="warnH">Зафіксовано вихід з білета</h3><p id="warnTxt"></p>
+  <div class="row"><button id="warnOk">Повернутися до роботи</button></div></div></div>
+<div id="conf" class="modal hide" role="dialog" aria-labelledby="confH"><div class="card">
+  <h3 id="confH">Підтвердження</h3><p id="confTxt"></p>
+  <div class="row"><button id="confYes" class="warn">Так</button><button id="confNo" class="ghost">Скасувати</button></div></div></div>
+
+<script src="assets/config.js"></script>
+<script src="assets/questions.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/exam.js"></script>
+</body></html>

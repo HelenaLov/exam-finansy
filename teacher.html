@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Панель викладача: результати екзамену</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><div class="wrap">
+  <div><h1 id="hSubject">Фінанси підприємства</h1><p>Панель викладача · результати, оцінки та журнал доброчесності</p></div>
+  <button class="ghost hide" id="logout" style="border-color:#fff;color:#fff">Вийти</button>
+</div></header>
+<main>
+<section id="login" class="wrap">
+  <form id="loginForm" class="card" novalidate>
+    <h2>Вхід для викладача</h2>
+    <label for="pw">Пароль викладача (з файлу Code.gs)</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <p id="loginErr" class="small" style="color:var(--cl)"></p>
+    <button type="submit" id="loginBtn" style="width:100%">Увійти</button>
+    <p id="cfgNote" class="note bad hide">Адресу сервера не вказано в assets/config.js (SCRIPT_URL). Див. README.</p>
+  </form>
+</section>
+
+<section id="teacher" class="wrap hide">
+  <h2>Результати екзамену</h2>
+  <p class="mut small" id="tSub">Дані оновлюються кожні 30 секунд. Натисніть рядок, щоб переглянути роботу, виставити бали за теорію й побачити журнал виходів.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="tbar"><input id="tFind" placeholder="Пошук за ПІБ або групою" aria-label="Пошук"><button class="ghost" id="refresh">Оновити</button><button class="ghost" id="copyBtn">Копіювати для Excel</button><span id="copyMsg" class="small mut"></span></div>
+  <div class="scroll"><table class="res"><thead><tr>
+    <th>№</th><th>ПІБ</th><th>Група</th><th>Статус</th><th>Тести<br>/40</th><th>Задача<br>/40</th><th>Теорія<br>/20</th><th>Разом<br>/100</th><th>Оцінка</th><th>Перемикань<br>вкладок</th><th>Виходів<br>з білета</th><th>Повторних<br>входів</th><th>Поза білетом</th><th>Доброчесність</th>
+  </tr></thead><tbody id="tBody"></tbody></table></div>
+  <p id="tEmpty" class="note hide">Ще ніхто не розпочав екзамен. Надішліть студентам посилання на головну сторінку — їхні рядки з’являться тут автоматично.</p>
+  <div id="detail" class="hide"></div>
+</section>
+</main>
+
+<div id="conf" class="modal hide" role="dialog" aria-labelledby="confH"><div class="card">
+  <h3 id="confH">Підтвердження</h3><p id="confTxt"></p>
+  <div class="row"><button id="confYes" class="warn">Так</button><button id="confNo" class="ghost">Скасувати</button></div></div></div>
+
+<script src="assets/config.js"></script>
+<script src="assets/questions.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/teacher.js"></script>
+</body></html>
