@@ -5,7 +5,109 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff7f3,#281f1b);--ink:light-dark(#1a1817,#f4ebe6);--mut:light-dark(#5f5450,#b8a9a2);--line:light-dark(#ecc9bf,#41332c);--teal:light-dark(#0d7680,#52b8c0);--cl:light-dark(#990f3d,#f06d95);--soft:light-dark(#f7d3c9,#33261f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0 0 .4em}h2{font-size:clamp(24px,4vw,32px)}h3{font-size:19px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 20px;border-radius:6px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}button.warn{background:var(--cl);border-color:var(--cl);color:#fff}
+button:disabled{opacity:.5;cursor:wait}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;width:100%}
+textarea{min-height:240px;resize:vertical}
+.scroll{overflow-x:auto}html{scroll-padding-top:120px}
+.hide{display:none!important}.mut{color:var(--mut)}.small{font-size:14px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+.card{background:var(--card);border-radius:8px;padding:clamp(18px,3vw,28px)}
+.note{background:var(--soft);border-radius:6px;padding:10px 14px;font-size:14px;margin-top:14px}
+.note.bad{background:var(--cl);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* шапка */
+header.top{background:var(--teal);color:#fff;padding:28px 0 26px}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+header.top h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0}
+header.top p{margin:6px 0 0;font-size:17px;opacity:.92}
+header.top a{color:#fff}
+
+/* старт */
+#start{padding:36px 0 56px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.struct{display:grid;gap:10px;margin:18px 0}
+.struct div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--card);padding:12px 16px;border-radius:6px;border-left:6px solid var(--teal)}
+.struct b{font-size:22px}
+.rules li{margin:6px 0}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+
+/* панель під час екзамену */
+#bar{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+#bar .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;min-height:56px;padding-block:8px}
+#timer{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+#viol{padding:3px 10px;border-radius:99px;background:var(--teal);color:#fff;font-weight:600;font-size:14px}#viol.bad{background:var(--cl)}
+#bar nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}#bar nav a{color:var(--bg);text-decoration:none;padding:8px 10px;border-radius:4px;font-weight:600;font-size:15px}
+#saveSt{font-size:13px;opacity:.8}
+#prog{height:5px;background:#ffffff26}#progBar{height:5px;width:0;background:var(--teal);transition:width .3s}
+.sec{padding:40px 0;border-bottom:1px solid var(--line)}
+.who{font-size:14px;color:var(--mut);margin:0 0 6px;padding-top:20px}
+.q{font-size:18px;font-weight:600;max-width:70ch}
+.hint{font-size:14px;color:var(--mut)}
+.pts{color:var(--mut);font-weight:500;font-size:18px}
+.tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.tests{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;margin:0;background:var(--card);border-radius:8px;padding:16px 18px}
+legend{float:left;width:100%;padding:0;font-weight:600;margin-bottom:10px}
+legend span{display:inline-block;min-width:30px;color:var(--teal);font-weight:800}
+.opt{display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 10px;border-radius:6px;cursor:pointer;font-weight:400;margin:0}
+.opt:hover{background:var(--soft)}.opt input{width:20px;height:20px;flex:none;accent-color:var(--teal)}
+.opt:has(input:checked){background:var(--soft);font-weight:600}
+.data{width:100%;border-collapse:collapse;margin:12px 0 20px;max-width:640px}
+.data td{padding:8px 10px;border-bottom:1px solid var(--line)}.data td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.ti{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,200px);gap:8px 16px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+@media(max-width:560px){.ti{grid-template-columns:minmax(0,1fr)}}
+.ti label{margin:0;font-weight:500}
+
+/* результат */
+#done{padding:40px 0 64px}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+@media(max-width:720px){.big{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.big div{background:var(--card);border-radius:8px;padding:16px}
+.big b{display:block;font-size:clamp(26px,4vw,40px);line-height:1.1;color:var(--teal)}
+
+/* модальні вікна */
+.modal{position:fixed;inset:0;z-index:20;background:#000a;display:grid;place-items:center;padding:16px}
+.modal .card{max-width:480px;width:100%;border-top:8px solid var(--cl)}
+.modal .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+/* викладач */
+#teacher{padding:32px 0 64px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:16px 0 24px}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpis div{background:var(--card);border-radius:8px;padding:14px 16px}
+.kpis b{display:block;font-size:34px;line-height:1.1}
+.tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.tbar input{max-width:280px}
+table.res{width:100%;border-collapse:collapse;font-size:15px;min-width:1100px;background:var(--card)}
+.res th{text-align:left;font-weight:600;font-size:13px;color:var(--mut);padding:10px;border-bottom:2px solid var(--ink);vertical-align:bottom}
+.res td{padding:10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.res tbody tr{cursor:pointer}.res tbody tr:hover,.res tr.sel{background:var(--soft)}
+.res td.n{text-align:right}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;background:var(--soft)}
+.pill.r{background:var(--cl);color:#fff}.pill.g{background:var(--teal);color:#fff}
+.gr{font-weight:800;font-size:18px}
+#detail{margin-top:28px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+@media(max-width:900px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.ans{white-space:pre-wrap;background:var(--bg);border-radius:6px;padding:12px;max-height:360px;overflow:auto;font-size:15px}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.kw span{font-size:13px;padding:2px 8px;border-radius:99px;background:var(--soft)}.kw span.y{background:var(--teal);color:#fff}
+.tl{list-style:none;padding:0;margin:0;font-size:14px;max-height:320px;overflow:auto}.tl li{padding:6px 0;border-bottom:1px solid var(--line)}
+.tr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ok{color:var(--teal);font-weight:700}.no{color:var(--cl);font-weight:700}
+#login{padding:48px 0}#login form{max-width:420px}
+</style>
 </head><body>
 <header class="top"><div class="wrap">
   <div><h1 id="hSubject">Фінанси підприємства</h1><p>Панель викладача · результати, оцінки та журнал доброчесності</p></div>
@@ -19,7 +121,7 @@
     <input id="pw" type="password" autocomplete="current-password">
     <p id="loginErr" class="small" style="color:var(--cl)"></p>
     <button type="submit" id="loginBtn" style="width:100%">Увійти</button>
-    <p id="cfgNote" class="note bad hide">Адресу сервера не вказано в assets/config.js (SCRIPT_URL). Див. README.</p>
+    <p id="cfgNote" class="note bad hide">Адресу сервера не вказано (SCRIPT_URL у скрипті сторінки). </p>
   </form>
 </section>
 
@@ -40,8 +142,417 @@
   <h3 id="confH">Підтвердження</h3><p id="confTxt"></p>
   <div class="row"><button id="confYes" class="warn">Так</button><button id="confNo" class="ghost">Скасувати</button></div></div></div>
 
-<script src="assets/config.js"></script>
-<script src="assets/questions.js"></script>
-<script src="assets/common.js"></script>
-<script src="assets/teacher.js"></script>
+<script>
+/* ===== НАЛАШТУВАННЯ =====
+ * SCRIPT_URL — адреса веб-застосунку Google Apps Script (закінчується на /exec).
+ *   Порожній рядок = демо-режим: білет працює, але результати нікуди не надсилаються.
+ * EXAM_ID — змініть для кожного нового потоку/групи, щоб студенти, які вже складали,
+ *   могли пройти екзамен знову на тому самому пристрої.
+ */
+window.EXAM_CONFIG = {
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwUU7hYRLt70HvG-DzEFXmaAfPpZ7IVVXgTfbkt4m8nTDM1-KozUDIdaT9N0GuU_Hdl/exec",
+  EXAM_ID: "fp-2026-bilet1",
+  COLLEGE: "Фаховий коледж",            // підпис у шапці
+  SUBJECT: "Фінанси підприємства"
+};
+</script>
+<script>
+/* Публічні дані білета. Правильних відповідей тут НЕМАЄ — вони зберігаються лише в Apps Script (Code.gs). */
+window.EXAM_DATA = {
+  ticket: "Білет № 1",
+  durationMin: 80,
+  theory: {
+    q: "Оборотні кошти підприємства: економічна сутність, склад і структура, джерела формування та показники ефективності використання.",
+    keys: [["сутність / кругообіг","кругооб|сутн"],["виробничі запаси","запас"],["незавершене виробництво","незаверш"],["готова продукція","готов"],["дебіторська заборгованість","дебітор"],["грошові кошти","грош"],["нормування","норм"],["власні джерела","власн"],["позикові / залучені","позик|кредит|залуч"],["коефіцієнт оборотності","оборотн"],["тривалість обороту","тривал"],["коефіцієнт завантаження","завантаж"],["вивільнення коштів","вивільн"]],
+    rubric: "Сутність і кругообіг — 4 б.; склад і структура — 5 б.; джерела формування — 4 б.; показники з формулами — 5 б.; висновки, логіка, термінологія — 2 б."
+  },
+  tests: [
+  {
+    "id": "t1",
+    "q": "Річна виручка від реалізації — 1 200 000 грн, середньорічний залишок оборотних коштів — 300 000 грн. Коефіцієнт оборотності оборотних коштів становить:",
+    "o": [
+      "40 оборотів",
+      "4,0 оборота",
+      "0,25 оборота",
+      "2,5 оборота"
+    ]
+  },
+  {
+    "id": "t2",
+    "q": "Коефіцієнт оборотності оборотних коштів — 6 оборотів на рік. Тривалість одного обороту:",
+    "o": [
+      "6 днів",
+      "90 днів",
+      "60 днів",
+      "2 160 днів"
+    ]
+  },
+  {
+    "id": "t3",
+    "q": "Первісна вартість обладнання — 240 000 грн, строк корисного використання — 8 років, ліквідаційна вартість — 0. Річна амортизація прямолінійним методом:",
+    "o": [
+      "24 000 грн",
+      "32 000 грн",
+      "19 200 грн",
+      "30 000 грн"
+    ]
+  },
+  {
+    "id": "t4",
+    "q": "Первісна вартість — 100 000 грн, ліквідаційна — 10 000 грн, строк корисного використання — 5 років. Річна амортизація прямолінійним методом:",
+    "o": [
+      "9 000 грн",
+      "18 000 грн",
+      "20 000 грн",
+      "22 000 грн"
+    ]
+  },
+  {
+    "id": "t5",
+    "q": "Обсяг товарної продукції — 900 000 грн, середньорічна вартість основних засобів — 450 000 грн. Фондовіддача:",
+    "o": [
+      "2,0 грн/грн",
+      "0,5 грн/грн",
+      "1,5 грн/грн",
+      "4,5 грн/грн"
+    ]
+  },
+  {
+    "id": "t6",
+    "q": "Фондовіддача становить 2,5 грн/грн. Фондомісткість продукції дорівнює:",
+    "o": [
+      "2,5 грн/грн",
+      "0,25 грн/грн",
+      "0,4 грн/грн",
+      "4,0 грн/грн"
+    ]
+  },
+  {
+    "id": "t7",
+    "q": "Чистий прибуток — 120 000 грн, середньорічний власний капітал — 600 000 грн. Рентабельність власного капіталу (ROE):",
+    "o": [
+      "20%",
+      "5%",
+      "50%",
+      "12%"
+    ]
+  },
+  {
+    "id": "t8",
+    "q": "Прибуток від реалізації — 150 000 грн, чиста виручка — 1 000 000 грн. Рентабельність продажу:",
+    "o": [
+      "85%",
+      "6,7%",
+      "15%",
+      "1,5%"
+    ]
+  },
+  {
+    "id": "t9",
+    "q": "Постійні витрати — 200 000 грн, ціна одиниці — 50 грн, змінні витрати на одиницю — 30 грн. Точка беззбитковості в натуральному вимірі:",
+    "o": [
+      "10 000 од.",
+      "2 500 од.",
+      "4 000 од.",
+      "6 667 од."
+    ]
+  },
+  {
+    "id": "t10",
+    "q": "Ціна одиниці — 80 грн, змінні витрати на одиницю — 50 грн. Коефіцієнт маржинального доходу:",
+    "o": [
+      "37,5%",
+      "30%",
+      "62,5%",
+      "60%"
+    ]
+  },
+  {
+    "id": "t11",
+    "q": "Оборотні активи — 500 000 грн, поточні зобов’язання — 250 000 грн. Коефіцієнт поточної (загальної) ліквідності:",
+    "o": [
+      "1,5",
+      "0,5",
+      "2,0",
+      "0,25"
+    ]
+  },
+  {
+    "id": "t12",
+    "q": "Грошові кошти — 40 000 грн, поточні фінансові інвестиції — 10 000 грн, поточні зобов’язання — 200 000 грн. Коефіцієнт абсолютної ліквідності:",
+    "o": [
+      "4,0",
+      "0,2",
+      "0,25",
+      "0,05"
+    ]
+  },
+  {
+    "id": "t13",
+    "q": "Власний капітал — 700 000 грн, валюта балансу — 1 000 000 грн. Коефіцієнт автономії (фінансової незалежності):",
+    "o": [
+      "2,33",
+      "0,3",
+      "0,7",
+      "1,43"
+    ]
+  },
+  {
+    "id": "t14",
+    "q": "Депозит 50 000 грн розміщено під 12% річних (прості відсотки) на 6 місяців. Сума нарахованих відсотків:",
+    "o": [
+      "500 грн",
+      "6 000 грн",
+      "36 000 грн",
+      "3 000 грн"
+    ]
+  },
+  {
+    "id": "t15",
+    "q": "Вклад 100 000 грн розміщено під 10% річних на 2 роки зі щорічною капіталізацією. Нарощена сума:",
+    "o": [
+      "120 000 грн",
+      "121 000 грн",
+      "122 000 грн",
+      "110 000 грн"
+    ]
+  },
+  {
+    "id": "t16",
+    "q": "Сума за договором з ПДВ — 36 000 грн, ставка ПДВ — 20%. Сума ПДВ у договорі:",
+    "o": [
+      "5 000 грн",
+      "7 200 грн",
+      "6 000 грн",
+      "30 000 грн"
+    ]
+  },
+  {
+    "id": "t17",
+    "q": "Прибуток до оподаткування — 250 000 грн, ставка податку на прибуток — 18%. Чистий прибуток:",
+    "o": [
+      "205 000 грн",
+      "200 000 грн",
+      "45 000 грн",
+      "232 000 грн"
+    ]
+  },
+  {
+    "id": "t18",
+    "q": "Одноденна витрата матеріалів — 2 000 грн, норма запасу — 15 днів. Норматив оборотних коштів у виробничих запасах:",
+    "o": [
+      "30 000 грн",
+      "133 грн",
+      "17 000 грн",
+      "7 500 грн"
+    ]
+  },
+  {
+    "id": "t19",
+    "q": "Річна виручка — 720 000 грн. Тривалість обороту оборотних коштів скоротилася з 40 до 36 днів. Сума вивільнених оборотних коштів:",
+    "o": [
+      "4 000 грн",
+      "72 000 грн",
+      "80 000 грн",
+      "8 000 грн"
+    ]
+  },
+  {
+    "id": "t20",
+    "q": "Інвестиції в проєкт — 400 000 грн, щорічний чистий грошовий потік рівномірний — 100 000 грн. Простий строк окупності:",
+    "o": [
+      "4 роки",
+      "5 років",
+      "40 років",
+      "0,25 року"
+    ]
+  }
+],
+  task: {
+    intro: "ТОВ «Подільська пекарня» виготовляє фасований хліб. За планом на рік:",
+    data: [["Обсяг реалізації","20 000 од."],["Ціна одиниці (без ПДВ)","150 грн"],["Змінні витрати на одиницю","90 грн"],["Постійні витрати за рік","600 000 грн"],["Ставка податку на прибуток","18%"]],
+    items: [
+      {k:"rev", l:"1. Виручка від реалізації, грн", p:5},
+      {k:"vc",  l:"2. Загальні змінні витрати, грн", p:5},
+      {k:"md",  l:"3. Маржинальний дохід, грн", p:5},
+      {k:"ebt", l:"4. Прибуток до оподаткування, грн", p:6},
+      {k:"np",  l:"5. Чистий прибуток, грн", p:6},
+      {k:"bep", l:"6. Точка беззбитковості, од.", p:7},
+      {k:"msf", l:"7. Запас фінансової міцності, %", p:6}
+    ]
+  }
+};
+</script>
+<script>
+/* Спільні утиліти для сторінки студента й панелі викладача */
+const CFG = window.EXAM_CONFIG, D = window.EXAM_DATA;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = n => Number(n).toLocaleString("uk-UA");
+const hm = t => t ? new Date(t).toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "—";
+const dt = t => t ? new Date(t).toLocaleString("uk-UA", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
+const mins = ms => { const s = Math.round((ms || 0) / 1000); return s < 60 ? s + " с" : Math.floor(s / 60) + " хв " + (s % 60) + " с"; };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const words = s => (String(s || "").trim().match(/\S+/g) || []).length;
+const viol = s => ((s && s.tabs) || 0) + ((s && s.exits) || 0) + ((s && s.reentries) || 0);
+const grade5 = t => t >= 90 ? [5, "відмінно"] : t >= 75 ? [4, "добре"] : t >= 60 ? [3, "задовільно"] : [2, "незадовільно"];
+const EV = { start: "Початок роботи", tab: "Перемикання вкладки / застосунку", exit: "Вихід з вікна білета", reentry: "Повторне відкриття білета", leave: "Закриття / оновлення сторінки", submit: "Роботу здано", timeout: "Час вичерпано, автоздача" };
+
+/* POST без заголовків (text/plain) — так Apps Script приймає запит без CORS-preflight */
+async function api(body) {
+  const r = await fetch(CFG.SCRIPT_URL, { method: "POST", body: JSON.stringify(body), redirect: "follow" });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+
+let confCb = null;
+function ask(title, txt, yes, cb) { $("confH").textContent = title; $("confTxt").textContent = txt; $("confYes").textContent = yes; confCb = cb; $("conf").classList.remove("hide"); $("confNo").focus(); }
+document.addEventListener("DOMContentLoaded", () => {
+  $("confNo").addEventListener("click", () => { $("conf").classList.add("hide"); confCb = null; });
+  $("confYes").addEventListener("click", () => { $("conf").classList.add("hide"); const c = confCb; confCb = null; if (c) c(); });
+  $("hSubject").textContent = CFG.SUBJECT || "Фінанси підприємства";
+});
+</script>
+<script>
+/* Панель викладача: зведена таблиця, перегляд робіт, оцінка теорії, журнал доброчесності */
+{
+const SK = "examTeacherKey";
+let key = "", rows = [], sel = null, gradeSel = null, timer = 0, loading = false;
+try { key = sessionStorage.getItem(SK) || ""; } catch (x) {}
+
+if (!CFG.SCRIPT_URL) $("cfgNote").classList.remove("hide");
+
+$("loginForm").addEventListener("submit", async ev => {
+  ev.preventDefault(); if (!CFG.SCRIPT_URL) return;
+  key = $("pw").value; $("loginBtn").disabled = true; $("loginErr").textContent = "";
+  const ok = await refresh(true); $("loginBtn").disabled = false;
+  if (ok) { try { sessionStorage.setItem(SK, key); } catch (x) {} $("pw").value = ""; enter(); }
+});
+$("logout").addEventListener("click", () => { key = ""; try { sessionStorage.removeItem(SK); } catch (x) {} clearInterval(timer); location.reload(); });
+$("refresh").addEventListener("click", () => refresh());
+$("tFind").addEventListener("input", render);
+
+function enter() {
+  $("login").classList.add("hide"); $("teacher").classList.remove("hide"); $("logout").classList.remove("hide");
+  render(); clearInterval(timer); timer = setInterval(() => { if (!document.hidden) refresh(); }, 30000);
+}
+async function refresh(fromLogin) {
+  if (loading) return false; loading = true;
+  try {
+    const r = await api({ action: "list", key });
+    if (!r.ok) { if (fromLogin) $("loginErr").textContent = r.error || "Помилка входу"; else $("tSub").textContent = r.error || "Помилка"; return false; }
+    rows = r.rows || []; $("tSub").textContent = "Оновлено о " + hm(Date.now()) + ". Дані оновлюються кожні 30 секунд. Натисніть рядок, щоб переглянути роботу.";
+    if (!fromLogin) render();
+    return true;
+  } catch (x) {
+    const m = "Немає зв’язку з сервером. Перевірте SCRIPT_URL і доступ до веб-застосунку («Усі»).";
+    if (fromLogin) $("loginErr").textContent = m; else $("tSub").textContent = m;
+    return false;
+  } finally { loading = false; }
+}
+
+function rowData(r) {
+  const d = r.data || {}, sc = d.score || { tc: 0, tests: 0, task: 0, det: { tests: {}, task: {} } };
+  const th = r.theory, total = sc.tests + sc.task + (th ?? 0);
+  return { d, sc, th, total, gr: th == null ? null : grade5(total), s: d.stats || {} };
+}
+const norm = s => String(s || "").toLowerCase().replace(/\s+/g, " ").trim();
+function sorted() { return rows.slice().sort((a, b) => (String(a.group) + a.name).localeCompare(String(b.group) + b.name, "uk")); }
+
+function render() {
+  const all = sorted(), q = norm($("tFind").value);
+  const list = all.filter(r => !q || norm(r.name + " " + r.group).includes(q));
+  const cnt = {}; all.forEach(r => { const k = norm(r.name); cnt[k] = (cnt[k] || 0) + 1; });
+  const done = all.filter(r => r.data && r.data.status === "done"), graded = done.filter(r => r.theory != null);
+  const avg = graded.length ? (graded.reduce((s, r) => s + rowData(r).total, 0) / graded.length).toFixed(1) : "—";
+  $("kpis").innerHTML = [["Розпочали", all.length], ["Здали", done.length], ["Пишуть зараз", all.length - done.length], ["Середній бал", avg], ["З порушеннями", all.filter(r => viol(r.data && r.data.stats) > 0).length]]
+    .map(k => `<div><span class="small mut">${k[0]}</span><b>${k[1]}</b></div>`).join("");
+  $("tEmpty").classList.toggle("hide", all.length > 0);
+  $("tBody").innerHTML = list.map((r, i) => {
+    const { d, sc, th, total, gr, s } = rowData(r), v = viol(s);
+    const st = d.status === "done" ? `<span class="pill g">здано ${hm(d.finishedAt).slice(0, 5)}</span>` : `<span class="pill">пише з ${hm(d.startedAt).slice(0, 5)}</span>`;
+    const risk = (v >= 3 ? `<span class="pill r">високий ризик</span>` : v > 0 ? `<span class="pill">є виходи</span>` : `<span class="mut">порушень немає</span>`)
+      + (cnt[norm(r.name)] > 1 ? ` <span class="pill r">кілька спроб</span>` : "");
+    return `<tr data-id="${esc(r.id)}" class="${r.id === sel ? "sel" : ""}"><td>${i + 1}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.group)}</td><td>${st}</td><td class="n">${sc.tests}</td><td class="n">${sc.task}</td><td class="n">${th ?? '<span class="mut">не оцін.</span>'}</td><td class="n"><b>${th == null ? "≥ " + total : total}</b></td><td>${gr ? `<span class="gr">${gr[0]}</span> ${gr[1]}` : '<span class="mut">—</span>'}</td><td class="n">${s.tabs || 0}</td><td class="n">${s.exits || 0}</td><td class="n">${s.reentries || 0}</td><td>${mins(s.awayMs)}</td><td>${risk}</td></tr>`;
+  }).join("");
+  const cur = rows.find(r => r.id === sel);
+  if (cur) renderDetail(cur); else { sel = null; $("detail").classList.add("hide"); }
+}
+$("tBody").addEventListener("click", ev => {
+  const tr = ev.target.closest("tr[data-id]"); if (!tr) return;
+  sel = tr.dataset.id; render();
+  $("detail").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+});
+
+function renderDetail(r) {
+  const { d, sc, th, total, gr, s } = rowData(r), a = d.answers || {}, low = String(a.theory || "").toLowerCase();
+  const kw = D.theory.keys.map(k => [k[0], new RegExp(k[1]).test(low)]), cov = kw.filter(k => k[1]).length;
+  const det = sc.det || { tests: {}, task: {} };
+  const testsHtml = ((d.order && d.order.tests) || D.tests.map(t => t.id)).map((id, i) => {
+    const t = D.tests.find(x => x.id === id), x = det.tests[id] || {}, ans = x.a == null ? "немає" : t.o[x.a];
+    return `<div class="tr"><span>${i + 1}.</span><span>${esc(t.q.slice(0, 80))}…<br><span class="mut">Відповідь: ${esc(ans)}${x.ok ? "" : " · правильно: " + esc(t.o[x.c] ?? "?")}</span></span><span class="${x.ok ? "ok" : "no"}">${x.ok ? "+2" : "0"}</span></div>`;
+  }).join("");
+  const taskHtml = D.task.items.map(it => { const x = det.task[it.k] || {};
+    return `<div class="tr"><span></span><span>${esc(it.l)}<br><span class="mut">Студент: ${esc(x.a || "—")} · еталон: ${x.c != null ? fmt(x.c) : "—"}</span></span><span class="${x.ok ? "ok" : "no"}">${x.ok ? "+" + it.p : "0"}</span></div>`; }).join("");
+  const logHtml = (d.log || []).map(l => `<li>${hm(l.t)} — ${esc(EV[l.e] || l.e)}${l.d != null ? " · " + mins(l.d) : ""}</li>`).join("");
+  $("detail").classList.remove("hide");
+  $("detail").innerHTML = `<div class="card"><h2>${esc(r.name)}</h2><p class="mut">Група ${esc(r.group)} · початок ${dt(d.startedAt)} · ${d.status === "done" ? "здано " + dt(d.finishedAt) + " · тривалість " + mins(d.finishedAt - d.startedAt) + (d.auto ? " (автоздача)" : "") : "ще пише"} · разом ${th == null ? "≥ " + total + " (теорію не оцінено)" : total + " / 100 — " + gr[0] + " (" + gr[1] + ")"}</p>
+   <div class="dgrid"><div>
+     <h3>Теоретичне питання</h3><p class="small">${esc(D.theory.q)}</p>
+     <div class="ans" id="dTheory"></div>
+     <p class="small mut">${words(a.theory)} слів · ключових понять: ${cov} з ${kw.length} (підказка, не оцінка)</p>
+     <div class="kw">${kw.map(k => `<span class="${k[1] ? "y" : ""}">${esc(k[0])}</span>`).join("")}</div>
+     <p class="small"><b>Критерії:</b> ${esc(D.theory.rubric)}</p>
+     <div id="gradeBox"></div>
+     <h3 style="margin-top:22px">Задача · ${sc.task} / 40</h3>${taskHtml}
+     <p class="small mut" style="margin-top:12px">Хід розв’язання:</p><div class="ans" id="dTask"></div>
+   </div><div>
+     <h3>Журнал доброчесності</h3>
+     <p class="small">Перемикань вкладок: <b>${s.tabs || 0}</b> · виходів з білета: <b>${s.exits || 0}</b> · повторних входів: <b>${s.reentries || 0}</b> · поза білетом: <b>${mins(s.awayMs)}</b></p>
+     <ul class="tl">${logHtml}</ul>
+     <h3 style="margin-top:22px">Тести · ${sc.tc} з 20 (${sc.tests} б.)</h3>${testsHtml}
+     <p style="margin-top:20px"><button class="ghost" id="resetBtn">Анулювати спробу (дозволити перескладання)</button></p>
+   </div></div></div>`;
+  $("dTheory").textContent = a.theory || "Відповіді немає."; $("dTask").textContent = a.taskText || "—";
+  renderGrade(r);
+}
+/* форма оцінки: значення, яке вводить викладач, не перезаписується під час автооновлення */
+let draft = null;
+function renderGrade(r) {
+  if (gradeSel !== r.id) draft = null;
+  gradeSel = r.id;
+  const v = draft || { th: r.theory ?? "", cm: String(r.comment || "").replace(/^'/, "") };
+  $("gradeBox").innerHTML = `<div class="note"><label for="gTh" style="margin-top:0">Бали за теорію (0–20)</label><input id="gTh" type="number" min="0" max="20" step="1" inputmode="numeric" style="max-width:120px">
+   <label for="gCm">Коментар викладача</label><input id="gCm" maxlength="300"><p style="margin:10px 0 0"><button id="gSave">Зберегти оцінку</button> <span id="gMsg" class="small"></span></p></div>`;
+  $("gTh").value = v.th; $("gCm").value = v.cm;
+}
+$("detail").addEventListener("input", ev => { if (ev.target.id === "gTh" || ev.target.id === "gCm") draft = { th: $("gTh").value, cm: $("gCm").value }; });
+$("detail").addEventListener("click", async ev => {
+  if (ev.target.id === "gSave") {
+    const v = Number($("gTh").value); if (!$("gTh").value || !(v >= 0 && v <= 20)) return $("gMsg").textContent = "Введіть число від 0 до 20.";
+    ev.target.disabled = true; $("gMsg").textContent = "Збереження…";
+    try { const r = await api({ action: "grade", key, id: sel, theory: v, comment: $("gCm").value.trim() });
+      if (!r.ok) throw new Error(r.error); draft = null; await refresh(); $("gMsg") && ($("gMsg").textContent = "Збережено."); }
+    catch (x) { $("gMsg").textContent = "Не вдалося зберегти. " + (x.message || ""); ev.target.disabled = false; }
+  }
+  if (ev.target.id === "resetBtn") {
+    const id = sel, nm = (rows.find(r => r.id === id) || {}).name || "";
+    ask("Анулювати спробу?", `Роботу студента ${nm} буде видалено з таблиці без можливості відновлення. Студент зможе пройти екзамен заново на тому самому пристрої.`, "Так, анулювати", async () => {
+      try { const r = await api({ action: "reset", key, id }); if (!r.ok) throw new Error(r.error); sel = null; await refresh(); }
+      catch (x) { $("copyMsg").textContent = "Не вдалося анулювати: " + (x.message || ""); }
+    });
+  }
+});
+$("copyBtn").addEventListener("click", async () => {
+  const head = ["№", "ПІБ", "Група", "Статус", "Початок", "Здано", "Тести /40", "Задача /40", "Теорія /20", "Разом /100", "Оцінка", "Перемикань вкладок", "Виходів з білета", "Повторних входів", "Поза білетом, с"];
+  const lines = sorted().map((r, i) => { const { d, sc, th, total, gr, s } = rowData(r);
+    return [i + 1, r.name, r.group, d.status === "done" ? "здано" : "пише", dt(d.startedAt), dt(d.finishedAt), sc.tests, sc.task, th ?? "", total, gr ? gr[0] + " " + gr[1] : "", s.tabs || 0, s.exits || 0, s.reentries || 0, Math.round((s.awayMs || 0) / 1000)]
+      .map(x => String(x).replace(/\t|\n/g, " ")).join("\t"); });
+  try { await navigator.clipboard.writeText([head.join("\t"), ...lines].join("\n")); $("copyMsg").textContent = "Скопійовано — вставте в Excel або Google Таблиці."; }
+  catch (x) { $("copyMsg").textContent = "Буфер обміну недоступний. Усі дані також є у вашій Google-таблиці «Результати»."; }
+});
+
+if (key && CFG.SCRIPT_URL) refresh(true).then(ok => ok ? enter() : null);
+}
+</script>
 </body></html>
